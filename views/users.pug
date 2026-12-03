@@ -1,0 +1,16 @@
+extends layout
+
+block title
+  | Список пользователей
+
+block content
+  h1 Список пользователей
+  ul.users
+    each user in users
+      li.user-card
+        span.user-id ##{user.id}
+        div
+          strong= user.name
+          p= user.email
+    else
+      li Пользователей пока нет

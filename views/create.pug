@@ -1,0 +1,15 @@
+extends layout
+
+block title
+  | Создание пользователя
+
+block content
+  h1 Создание пользователя
+  if error
+    p.error= error
+  form(action="/users" method="POST")
+    label(for="name") Имя
+    input#name(type="text" name="name" value=values.name required)
+    label(for="email") Email
+    input#email(type="email" name="email" value=values.email required)
+    button(type="submit") Создать
